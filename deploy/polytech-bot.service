@@ -1,0 +1,26 @@
+[Unit]
+Description=Polytech timetable bot with email subscriptions
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=polytech-bot
+Group=polytech-bot
+WorkingDirectory=/opt/polytech-bot/app
+EnvironmentFile=/etc/polytech-bot.env
+Environment=TZ=Europe/Moscow
+Environment=PYTHONDONTWRITEBYTECODE=1
+ExecStart=/opt/polytech-bot/.venv/bin/python /opt/polytech-bot/app/main.py
+Restart=on-failure
+RestartSec=10
+StateDirectory=polytech-bot
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/polytech-bot
+
+[Install]
+WantedBy=multi-user.target
